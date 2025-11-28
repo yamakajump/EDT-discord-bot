@@ -9,6 +9,19 @@ const { promisePool } = require("../utils/dbInit");
 
 module.exports = {
   /**
+   * Récupère tous les guerriers de la base de données.
+   *
+   * @returns {Promise<Array>} Un tableau contenant tous les guerriers.
+   */
+  getAll: async () => {
+    const [rows] = await promisePool.query(
+      `SELECT id, username, count, date_creation
+       FROM guerrier`,
+    );
+    return rows;
+  },
+
+  /**
    * Récupère les informations d'un guerrier par son identifiant.
    *
    * @param {string} id - L'ID du membre.

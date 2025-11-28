@@ -14,6 +14,7 @@
  */
 
 const guerrierDAO = require("../dao/guerrierDAO"); // Importation du DAO pour gérer le compteur du Nouveau Guerrier
+const { promouvoirMembre } = require("../utils/promotionGuerrier"); // Importation de la fonction de promotion
 
 const config = require("../config/config.json");
 const forums = config.forums;
@@ -99,6 +100,16 @@ module.exports = {
         message.author.id,
         message.author.username,
       );
+
+      // Vérification de la promotion après l'incrémentation du compteur
+      const guerrierData = await guerrierDAO.getById(message.author.id);
+      if (guerrierData) {
+        await promouvoirMembre(
+          message.member,
+          guerrierData.count,
+          new Date(guerrierData.date_creation),
+        );
+      }
     } catch (err) {
       console.error(
         "⚠️\x1b[38;5;1m  Erreur lors de la mise à jour du compteur du Nouveau Guerrier :",
