@@ -78,14 +78,9 @@ module.exports = {
     // --- CONFIRM ---
     await interaction.deferUpdate();
 
-    // Récupérer les membres ciblés
+    // Récupérer les membres ciblés (tous les non-bots)
     const members = await interaction.guild.members.fetch();
-    let targets = members.filter((m) => !m.user.bot);
-    if (broadcast.exclude_role_id) {
-      targets = targets.filter(
-        (m) => !m.roles.cache.has(broadcast.exclude_role_id),
-      );
-    }
+    const targets = members.filter((m) => !m.user.bot);
 
     // Construire la liste des destinataires
     const recipients = targets.map((m) => ({

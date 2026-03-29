@@ -67,19 +67,7 @@ module.exports = {
     .addSubcommand((subcommand) =>
       subcommand
         .setName("broadcast")
-        .setDescription("Envoie un message en DM à tous les membres du serveur.")
-        .addStringOption((option) =>
-          option
-            .setName("message")
-            .setDescription("Le message à envoyer")
-            .setRequired(true),
-        )
-        .addRoleOption((option) =>
-          option
-            .setName("exclure_role")
-            .setDescription("Rôle à exclure du broadcast")
-            .setRequired(false),
-        ),
+        .setDescription("Envoie un message en DM à tous les membres du serveur."),
     )
     // Sous-commande : broadcast-status
     .addSubcommand((subcommand) =>
