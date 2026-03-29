@@ -39,3 +39,32 @@ CREATE TABLE IF NOT EXISTS basicfit_stats (
   derniere_modification DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Dernière modification
   CONSTRAINT fk_guerrier_id FOREIGN KEY (guerrier_id) REFERENCES guerrier(id) ON DELETE CASCADE
 );
+
+-- Création de la table broadcast
+CREATE TABLE IF NOT EXISTS broadcast (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id VARCHAR(255) NOT NULL,
+  guild_id VARCHAR(255) NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('pending', 'in_progress', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+  exclude_role_id VARCHAR(255) NULL,
+  total_targets INT NOT NULL DEFAULT 0,
+  sent_count INT NOT NULL DEFAULT 0,
+  blocked_count INT NOT NULL DEFAULT 0,
+  failed_count INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  started_at DATETIME NULL,
+  completed_at DATETIME NULL
+);
+
+-- Création de la table des destinataires de broadcast
+CREATE TABLE IF NOT EXISTS broadcast_recipient (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  broadcast_id INT NOT NULL,
+  user_id VARCHAR(255) NOT NULL,
+  username VARCHAR(255) NOT NULL,
+  status ENUM('pending', 'sent', 'blocked', 'failed') NOT NULL DEFAULT 'pending',
+  sent_at DATETIME NULL,
+  CONSTRAINT fk_broadcast_recipient FOREIGN KEY (broadcast_id) REFERENCES broadcast(id) ON DELETE CASCADE,
+  UNIQUE KEY uk_broadcast_user (broadcast_id, user_id)
+);

@@ -4,6 +4,8 @@
  * Cette commande slash "admin" regroupe plusieurs sous-commandes administratives :
  *   - styx : Permet d'ajouter ou d'enlever un utilisateur du Styx.
  *   - save : Sauvegarde des informations dans un salon spécifié.
+ *   - broadcast : Envoie un message en DM à tous les membres du serveur.
+ *   - broadcast-status : Affiche le statut du broadcast en cours ou du dernier.
  *   - journal : Crée un journal pour un membre.
  *
  * La logique d'exécution consiste à importer et exécuter le module correspondant
@@ -59,6 +61,32 @@ module.exports = {
               { name: "HTML", value: "html" },
             )
             .setRequired(false),
+        ),
+    )
+    // Sous-commande : broadcast
+    .addSubcommand((subcommand) =>
+      subcommand
+        .setName("broadcast")
+        .setDescription("Envoie un message en DM à tous les membres du serveur.")
+        .addStringOption((option) =>
+          option
+            .setName("message")
+            .setDescription("Le message à envoyer")
+            .setRequired(true),
+        )
+        .addRoleOption((option) =>
+          option
+            .setName("exclure_role")
+            .setDescription("Rôle à exclure du broadcast")
+            .setRequired(false),
+        ),
+    )
+    // Sous-commande : broadcast-status
+    .addSubcommand((subcommand) =>
+      subcommand
+        .setName("broadcast-status")
+        .setDescription(
+          "Affiche le statut du broadcast en cours ou du dernier broadcast.",
         ),
     )
     // Sous-commande : journal
