@@ -27,7 +27,12 @@ module.exports = {
       `SELECT guerrier_id, stats, derniere_modification FROM basicfit_stats WHERE guerrier_id = ?`,
       [guerrierId],
     );
-    return rows[0];
+    const record = rows[0];
+    // MySQL renvoie un objet pour une colonne JSON, MariaDB une chaîne de caractères
+    if (typeof record?.stats === "string") {
+      record.stats = JSON.parse(record.stats);
+    }
+    return record;
   },
 
   /**
